@@ -1,189 +1,127 @@
-FAILURES = [
-    "Fuente dañada",
+RAM_STATES = [
+    "RAM saludable",
+    "RAM mal colocada o con mal contacto",
+    "RAM incompatible o mal configurada",
     "RAM defectuosa",
-    "Disco duro dañado",
-    "Sobrecalentamiento",
-    "GPU defectuosa",
-    "BIOS corrupta",
-    "CMOS agotada",
-    "Ventilador dañado",
-    "CPU defectuoso",
-    "Sistema operativo corrupto",
 ]
+RAM_STATE_DISTRIBUTION = {
+    "RAM saludable": 0.35,
+    "RAM mal colocada o con mal contacto": 0.30,
+    "RAM incompatible o mal configurada": 0.22,
+    "RAM defectuosa": 0.13,
+}
 
-SYMPTOMS = [
-    "no_enciende",
-    "sin_imagen",
-    "pitidos",
-    "reinicios",
+FEATURES = [
+    "pitidos_al_encender",
     "pantalla_azul",
-    "temperatura_alta",
-    "ventiladores_no_giran",
-    "ruido_disco",
-    "bios_abre",
-    "artefactos_graficos",
-    "apagados_repentinos",
-    "windows_arranca",
-    "usb_funciona",
-    "leds_prenden",
-    "beeps_continuos",
-    "hora_incorrecta",
-    "se_congela",
-    "error_boot",
+    "reinicios_aleatorios",
+    "congelamientos",
+    "sin_imagen",
+    "ram_detectada_completa",
+    "errores_memtest",
+    "falla_en_otro_slot",
+    "falla_con_otro_modulo",
+    "xmp_activado",
+    "frecuencia_inestable",
+    "modulos_diferentes",
+    "contactos_sucios",
+    "problema_desaparece_al_reinstalar",
 ]
 
-# Síntomas característicos de cada falla.
-# Aparecen en aproximadamente el 95 % de sus casos.
-FAILURE_SIGNATURES = {
-    "Fuente dañada": [
-        "no_enciende",
-        "sin_imagen",
-        "ventiladores_no_giran",
+# Síntomas característicos de cada estado.
+# Estos aparecen casi siempre en los casos generados.
+RAM_SIGNATURES = {
+    "RAM saludable": [
+        "ram_detectada_completa",
+    ],
+
+    "RAM mal colocada o con mal contacto": [
+        "contactos_sucios",
+        "problema_desaparece_al_reinstalar",
+    ],
+
+    "RAM incompatible o mal configurada": [
+        "frecuencia_inestable",
+        "modulos_diferentes",
     ],
 
     "RAM defectuosa": [
-        "pitidos",
-        "beeps_continuos",
-        "pantalla_azul",
-    ],
-
-    "Disco duro dañado": [
-        "ruido_disco",
-        "error_boot",
-        "bios_abre",
-    ],
-
-    "Sobrecalentamiento": [
-        "temperatura_alta",
-        "apagados_repentinos",
-        "reinicios",
-    ],
-
-    "GPU defectuosa": [
-        "sin_imagen",
-        "artefactos_graficos",
-    ],
-
-    "BIOS corrupta": [
-        "sin_imagen",
-        "pitidos",
-        "error_boot",
-    ],
-
-    "CMOS agotada": [
-        "hora_incorrecta",
-        "bios_abre",
-        "windows_arranca",
-    ],
-
-    "Ventilador dañado": [
-        "ventiladores_no_giran",
-        "temperatura_alta",
-        "apagados_repentinos",
-    ],
-
-    "CPU defectuoso": [
-        "no_enciende",
-        "sin_imagen",
-        "se_congela",
-    ],
-
-    "Sistema operativo corrupto": [
-        "bios_abre",
-        "error_boot",
-        "pantalla_azul",
+        "errores_memtest",
+        "falla_en_otro_slot",
     ],
 }
 
-# Síntomas secundarios que pueden presentarse.
+# Síntomas secundarios que pueden aparecer.
 OPTIONAL_PATTERNS = {
-    "Fuente dañada": {
-        "apagados_repentinos": 0.70,
-        "reinicios": 0.25,
-        "leds_prenden": 0.10,
-        "bios_abre": 0.05,
-        "windows_arranca": 0.03,
-        "usb_funciona": 0.08,
+    "RAM saludable": {
+        "pitidos_al_encender": 0.01,
+        "pantalla_azul": 0.02,
+        "reinicios_aleatorios": 0.02,
+        "congelamientos": 0.02,
+        "sin_imagen": 0.01,
+        "errores_memtest": 0.01,
+        "falla_en_otro_slot": 0.01,
+        "falla_con_otro_modulo": 0.01,
+        "xmp_activado": 0.35,
+        "frecuencia_inestable": 0.02,
+        "modulos_diferentes": 0.10,
+        "contactos_sucios": 0.02,
+        "problema_desaparece_al_reinstalar": 0.02,
+    },
+
+    "RAM mal colocada o con mal contacto": {
+        "pitidos_al_encender": 0.75,
+        "pantalla_azul": 0.20,
+        "reinicios_aleatorios": 0.35,
+        "congelamientos": 0.30,
+        "sin_imagen": 0.70,
+        "ram_detectada_completa": 0.20,
+        "errores_memtest": 0.15,
+        "falla_en_otro_slot": 0.15,
+        "falla_con_otro_modulo": 0.10,
+        "xmp_activado": 0.25,
+        "frecuencia_inestable": 0.10,
+        "modulos_diferentes": 0.15,
+    },
+
+    "RAM incompatible o mal configurada": {
+        "pitidos_al_encender": 0.20,
+        "pantalla_azul": 0.65,
+        "reinicios_aleatorios": 0.80,
+        "congelamientos": 0.75,
+        "sin_imagen": 0.20,
+        "ram_detectada_completa": 0.75,
+        "errores_memtest": 0.30,
+        "falla_en_otro_slot": 0.15,
+        "falla_con_otro_modulo": 0.65,
+        "xmp_activado": 0.80,
+        "contactos_sucios": 0.05,
+        "problema_desaparece_al_reinstalar": 0.10,
     },
 
     "RAM defectuosa": {
-        "reinicios": 0.75,
-        "se_congela": 0.70,
+        "pitidos_al_encender": 0.65,
+        "pantalla_azul": 0.90,
+        "reinicios_aleatorios": 0.85,
+        "congelamientos": 0.85,
         "sin_imagen": 0.45,
-        "bios_abre": 0.65,
-        "windows_arranca": 0.50,
-        "leds_prenden": 0.90,
-    },
-
-    "Disco duro dañado": {
-        "windows_arranca": 0.10,
-        "reinicios": 0.50,
-        "pantalla_azul": 0.40,
-        "se_congela": 0.55,
-        "usb_funciona": 0.90,
-        "leds_prenden": 0.95,
-    },
-
-    "Sobrecalentamiento": {
-        "se_congela": 0.75,
-        "pantalla_azul": 0.30,
-        "bios_abre": 0.90,
-        "windows_arranca": 0.70,
-        "leds_prenden": 0.95,
-        "ventiladores_no_giran": 0.15,
-    },
-
-    "GPU defectuosa": {
-        "pantalla_azul": 0.55,
-        "reinicios": 0.40,
-        "se_congela": 0.60,
-        "temperatura_alta": 0.30,
-        "bios_abre": 0.70,
-        "windows_arranca": 0.45,
-    },
-
-    "BIOS corrupta": {
-        "bios_abre": 0.03,
-        "windows_arranca": 0.03,
-        "beeps_continuos": 0.65,
-        "leds_prenden": 0.90,
-        "usb_funciona": 0.20,
-        "no_enciende": 0.25,
-    },
-
-    "CMOS agotada": {
-        "reinicios": 0.12,
-        "error_boot": 0.20,
-        "leds_prenden": 0.95,
-        "usb_funciona": 0.95,
-        "pitidos": 0.05,
-        "pantalla_azul": 0.03,
-    },
-
-    "Ventilador dañado": {
-        "reinicios": 0.65,
-        "se_congela": 0.55,
-        "bios_abre": 0.90,
-        "windows_arranca": 0.65,
-        "leds_prenden": 0.95,
-        "pantalla_azul": 0.20,
-    },
-
-    "CPU defectuoso": {
-        "temperatura_alta": 0.70,
-        "reinicios": 0.65,
-        "apagados_repentinos": 0.65,
-        "pitidos": 0.35,
-        "bios_abre": 0.20,
-        "windows_arranca": 0.10,
-    },
-
-    "Sistema operativo corrupto": {
-        "reinicios": 0.75,
-        "se_congela": 0.70,
-        "windows_arranca": 0.05,
-        "usb_funciona": 0.95,
-        "leds_prenden": 0.95,
-        "pitidos": 0.02,
+        "ram_detectada_completa": 0.35,
+        "falla_con_otro_modulo": 0.15,
+        "xmp_activado": 0.20,
+        "frecuencia_inestable": 0.35,
+        "modulos_diferentes": 0.15,
+        "contactos_sucios": 0.10,
+        "problema_desaparece_al_reinstalar": 0.05,
     },
 }
+
+# Probabilidad de que aparezcan los síntomas firma.
+SIGNATURE_PROBABILITY = {
+    "RAM saludable": 0.98,
+    "RAM mal colocada o con mal contacto": 0.92,
+    "RAM incompatible o mal configurada": 0.90,
+    "RAM defectuosa": 0.95,
+}
+
+# Probabilidad pequeña de introducir ruido en síntomas no definidos.
+NOISE_PROBABILITY = 0.01

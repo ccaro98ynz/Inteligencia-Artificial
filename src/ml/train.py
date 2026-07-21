@@ -13,8 +13,8 @@ from sklearn.tree import DecisionTreeClassifier
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-DATASET_PATH = BASE_DIR / "data" / "pc_failures.csv"
-MODEL_PATH = BASE_DIR / "models" / "pc_doctor.pkl"
+DATASET_PATH = BASE_DIR / "data" / "ram_samples.csv"
+MODEL_PATH = BASE_DIR / "models" / "ram_doctor.pkl"
 MODEL_INFO_PATH = BASE_DIR / "models" / "model_info.pkl"
 
 
@@ -29,13 +29,13 @@ def load_dataset() -> tuple[pd.DataFrame, pd.Series]:
 
     dataset = pd.read_csv(DATASET_PATH)
 
-    if "falla" not in dataset.columns:
+    if "estado_ram" not in dataset.columns:
         raise ValueError(
-            "El dataset no contiene la columna 'falla'."
+            "El dataset no contiene la columna 'estado_ram'."
         )
 
-    X = dataset.drop(columns=["falla"])
-    y = dataset["falla"]
+    X = dataset.drop(columns=["estado_ram"])
+    y = dataset["estado_ram"]
 
     return X, y
 
